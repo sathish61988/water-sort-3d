@@ -1299,6 +1299,7 @@
     classicTimedOut: false,
     outOfMoves: false,
     isGamePaused: false,
+    hasMadeFirstMove: false,
     extraTubesAdded: 0,
     initialTubes: [],
     initialHiddenMasks: [],
@@ -2669,6 +2670,7 @@
     state.classicTimeLeft = state.classicTimeLimit;
     state.classicTimedOut = false;
     state.outOfMoves = false;
+    state.hasMadeFirstMove = false;
 
     const generated = generateLevelBoard(state.level);
     applyBoardSetup(generated);
@@ -2691,6 +2693,7 @@
     }
     state.blitzWave = waveNum;
     state.blitzTransitioning = false;
+    state.hasMadeFirstMove = false;
     const generated = generateBlitzBoard(waveNum);
     applyBoardSetup(generated);
     computeBoardLayout();
@@ -2746,6 +2749,7 @@
     state.blitzTransitioning = false;
     state.classicTimedOut = false;
     state.outOfMoves = false;
+    state.hasMadeFirstMove = false;
     if (state.mode === 'classic') {
       state.classicTimeLeft = state.classicTimeLimit;
     }
@@ -2954,6 +2958,9 @@
     }
 
     const tapped = state.tubes[hitIdx];
+    if (!state.hasMadeFirstMove && (tapped.layers.length > 0 || state.selectedIdx !== -1)) {
+      state.hasMadeFirstMove = true;
+    }
 
     if (state.selectedIdx === -1) {
       if (tapped.layers.length === 0 || isTubeComplete(tapped.layers)) {
@@ -3517,7 +3524,7 @@
   // MAIN GAME STAGE RENDER & ANIMATION LOOP
   // =========================================================================
   function updateClassicClock(dt) {
-    if (state.mode !== 'classic' || !state.started || state.isGamePaused) return;
+    if (state.mode !== 'classic' || !state.started || !state.hasMadeFirstMove || state.isGamePaused) return;
     if (state.winTriggered || state.classicTimedOut || state.outOfMoves || state.adBusy) return;
     if (!dom.startModal.classList.contains('hidden')) return;
     if (!dom.levelSelectModal.classList.contains('hidden')) return;
@@ -3541,7 +3548,7 @@
   }
 
   function updateBlitzClock(dt) {
-    if (state.mode !== 'blitz' || !state.started || state.isGamePaused) return;
+    if (state.mode !== 'blitz' || !state.started || !state.hasMadeFirstMove || state.isGamePaused) return;
     if (state.blitzOver || state.blitzTransitioning || state.adBusy) return;
     if (!dom.startModal.classList.contains('hidden')) return;
     if (!dom.levelSelectModal.classList.contains('hidden')) return;
