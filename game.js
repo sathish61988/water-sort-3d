@@ -1583,7 +1583,8 @@
     grid.innerHTML = '';
 
     let totalStars = 0;
-    for (let lvl = 1; lvl <= MAX_SELECT_LEVELS; lvl++) {
+    const totalSelectLevels = Math.max(MAX_SELECT_LEVELS, Math.ceil((state.unlockedLevel + 10) / 10) * 10);
+    for (let lvl = 1; lvl <= totalSelectLevels; lvl++) {
       const earned = Math.min(3, Math.max(0, Number(state.starsByLevel[String(lvl)] || 0)));
       totalStars += earned;
 
