@@ -4076,11 +4076,39 @@
       );
     });
 
+    function showLevelTransitionAd(onComplete) {
+      if (state.adBusy) return;
+      state.adBusy = true;
+      let finished = false;
+      let fallbackTimer = null;
+      const finishOnce = () => {
+        if (finished) return;
+        finished = true;
+        if (fallbackTimer) clearTimeout(fallbackTimer);
+        state.adBusy = false;
+        onComplete();
+      };
+
+      fallbackTimer = window.setTimeout(finishOnce, 5000);
+      if (typeof window.show_12401858 === 'function') {
+        try {
+          Promise.resolve(window.show_12401858())
+            .then(finishOnce)
+            .catch(finishOnce);
+          return;
+        } catch (_) {
+          finishOnce();
+          return;
+        }
+      }
+      finishOnce();
+    }
+
     dom.btnNextLevel.addEventListener('click', () => {
       sound.unlock();
       sound.playClick();
       haptic('impact', 'medium');
-      loadLevel(state.level + 1);
+      showLevelTransitionAd(() => loadLevel(state.level + 1));
     });
 
     dom.btnRestart.addEventListener('click', () => {
