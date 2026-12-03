@@ -107,6 +107,24 @@
       deep: '#a16207',
       rim: '#fefce8',
       glow: 'rgba(250, 204, 21, 0.56)'
+    },
+    {
+      id: 'indigo',
+      name: 'Indigo',
+      top: '#a5b4fc',
+      mid: '#4f46e5',
+      deep: '#1e1b4b',
+      rim: '#e0e7ff',
+      glow: 'rgba(99, 102, 241, 0.54)'
+    },
+    {
+      id: 'platinum',
+      name: 'Platinum',
+      top: '#f8fafc',
+      mid: '#94a3b8',
+      deep: '#334155',
+      rim: '#ffffff',
+      glow: 'rgba(203, 213, 225, 0.52)'
     }
   ];
 
@@ -120,6 +138,9 @@
     btnLevelSelect: document.getElementById('btnLevelSelect'),
     levelLabel: document.getElementById('levelLabel'),
     movesLabel: document.getElementById('movesLabel'),
+    movesPill: document.querySelector('.hud-moves-pill'),
+    classicTimerPill: document.getElementById('classicTimerPill'),
+    classicTimerLabel: document.getElementById('classicTimerLabel'),
     blitzTimerPill: document.getElementById('blitzTimerPill'),
     blitzTimerLabel: document.getElementById('blitzTimerLabel'),
     blitzScoreLabel: document.getElementById('blitzScoreLabel'),
@@ -134,6 +155,7 @@
     btnUndo: document.getElementById('btnUndo'),
     undoCountBadge: document.getElementById('undoCountBadge'),
     btnAddTube: document.getElementById('btnAddTube'),
+    btnRevealMystery: document.getElementById('btnRevealMystery'),
     btnShuffle: document.getElementById('btnShuffle'),
     startModal: document.getElementById('startModal'),
     homeStarsCount: document.getElementById('homeStarsCount'),
@@ -172,6 +194,17 @@
     btnBlitzRetry: document.getElementById('btnBlitzRetry'),
     btnBlitzHome: document.getElementById('btnBlitzHome'),
     btnBlitzShareTg: document.getElementById('btnBlitzShareTg'),
+    classicTimeUpModal: document.getElementById('classicTimeUpModal'),
+    classicTimeUpDesc: document.getElementById('classicTimeUpDesc'),
+    btnClassicExtraTime: document.getElementById('btnClassicExtraTime'),
+    btnClassicTimeRetry: document.getElementById('btnClassicTimeRetry'),
+    outOfMovesModal: document.getElementById('outOfMovesModal'),
+    outOfMovesHeading: document.getElementById('outOfMovesHeading'),
+    outOfMovesDesc: document.getElementById('outOfMovesDesc'),
+    btnAdExtraMoves: document.getElementById('btnAdExtraMoves'),
+    btnAdExtraTubeModal: document.getElementById('btnAdExtraTubeModal'),
+    btnOutOfMovesUndo: document.getElementById('btnOutOfMovesUndo'),
+    btnOutOfMovesRetry: document.getElementById('btnOutOfMovesRetry'),
     adModal: document.getElementById('adModal'),
     adCountdown: document.getElementById('adCountdown'),
     adTitle: document.getElementById('adTitle'),
@@ -415,6 +448,24 @@
       });
     }
 
+    playTimerTick() {
+      if (this.sfxMuted) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(980, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.045);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.065);
+    }
+
     playLiquidPour(durationSec, fillRatioStart, unitsPoured) {
       if (this.sfxMuted) return;
       const ctx = this.ensureContext();
@@ -561,6 +612,24 @@
         osc.start(t);
         osc.stop(t + 0.3);
       });
+    }
+
+    playTimerTick() {
+      if (this.sfxMuted) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(980, now);
+      osc.frequency.exponentialRampToValueAtTime(640, now + 0.045);
+      g.gain.setValueAtTime(0.09, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.connect(g);
+      g.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.065);
     }
 
     playMarimbaNote(freq, duration, amp) {
@@ -740,20 +809,28 @@
   // PUZZLE LOGIC, SOLVER, LEVEL GENERATOR & MYSTERY (?) MASKING
   // =========================================================================
   function getNumColorsForLevel(level) {
-    if (level <= 1) return 3;
-    if (level === 2) return 4;
-    if (level <= 4) return 5;
-    if (level <= 7) return 6;
-    if (level <= 11) return 7;
-    if (level <= 16) return 8;
-    return 9;
+    if (level <= 1) return 4;
+    if (level === 2) return 5;
+    if (level <= 4) return 6;
+    if (level === 5) return 7;
+    if (level <= 7) return 8;
+    if (level <= 10) return 9;
+    if (level <= 13) return 10;
+    return 11;
+  }
+
+  function getLevelTimeLimitSec(level, numColors) {
+    return Math.min(180, 35 + level * 10 + (numColors - 4) * 5);
+  }
+
+  function getMaxMovesForLevel(numColors) {
+    return numColors * 3 + 6;
   }
 
   function getNumColorsForBlitzWave(wave) {
-    if (wave <= 1) return 3;
-    if (wave === 2) return 4;
-    if (wave <= 4) return 5;
-    return 6;
+    if (wave <= 2) return 6;
+    if (wave <= 5) return 7;
+    return 8;
   }
 
   function isTubeComplete(layers) {
@@ -894,7 +971,7 @@
       tubes.push([]);
     }
 
-    const steps = 40 + numColors * 14;
+    const steps = 45 + Math.floor(rng() * 31);
     let lastTo = -1;
     for (let s = 0; s < steps; s++) {
       const candidates = [];
@@ -977,12 +1054,41 @@
     return tubes;
   }
 
+  function getMaxConsecutiveRun(layers) {
+    if (!layers || layers.length === 0) return 0;
+    let best = 1;
+    let cur = 1;
+    for (let i = 1; i < layers.length; i++) {
+      if (layers[i] === layers[i - 1]) {
+        cur++;
+        if (cur > best) best = cur;
+      } else {
+        cur = 1;
+      }
+    }
+    return best;
+  }
+
+  function passesDifficultyConstraints(tubeArrays, numColors) {
+    let mixedThreePlus = 0;
+    let nonEmptyCount = 0;
+    for (let i = 0; i < tubeArrays.length; i++) {
+      const t = tubeArrays[i];
+      if (!t || t.length === 0) continue;
+      nonEmptyCount++;
+      if (getMaxConsecutiveRun(t) >= 3) return false;
+      if (new Set(t).size >= 3) mixedThreePlus++;
+    }
+    const minMixed = Math.ceil(Math.max(1, nonEmptyCount || numColors) * 0.75);
+    return mixedThreePlus >= minMixed;
+  }
+
   function generateMysteryMasks(tubeArrays, level, rng, allowMystery = true) {
-    if (!allowMystery || level < 3) {
+    if (!allowMystery || level < 4) {
       return tubeArrays.map((t) => t.map(() => false));
     }
 
-    const hideRatio = level <= 4 ? 0.34 : level <= 8 ? 0.48 : 0.62;
+    const hideRatio = level <= 5 ? 0.38 : level <= 9 ? 0.52 : 0.66;
     const eligibleSlots = [];
     const masks = tubeArrays.map((t) => t.map(() => false));
 
@@ -998,7 +1104,7 @@
 
     shuffleInPlace(eligibleSlots, rng);
     const targetCount = Math.max(
-      level >= 3 ? Math.min(3, eligibleSlots.length) : 0,
+      level >= 4 ? Math.min(3, eligibleSlots.length) : 0,
       Math.round(eligibleSlots.length * hideRatio)
     );
     for (let k = 0; k < targetCount && k < eligibleSlots.length; k++) {
@@ -1014,24 +1120,9 @@
     shuffleInPlace(colorPool, createSeededRng(seedBase + 71));
     const chosenPalette = colorPool.slice(0, numColors);
 
-    for (let attempt = 0; attempt < 24; attempt++) {
+    for (let attempt = 0; attempt < 48; attempt++) {
       const localRng = createSeededRng(seedBase * 31 + attempt * 7919 + 42);
-      let candidate;
-
-      if (attempt < 14) {
-        const bag = [];
-        for (let c = 0; c < numColors; c++) {
-          for (let k = 0; k < TUBE_CAP; k++) bag.push(c);
-        }
-        shuffleInPlace(bag, localRng);
-        candidate = [];
-        for (let i = 0; i < numColors; i++) {
-          candidate.push(bag.slice(i * TUBE_CAP, (i + 1) * TUBE_CAP));
-        }
-        candidate.push([], []);
-      } else {
-        candidate = generateByReversePours(numColors, localRng);
-      }
+      const candidate = generateByReversePours(numColors, localRng);
 
       let hasComplete = false;
       for (let i = 0; i < candidate.length; i++) {
@@ -1041,6 +1132,7 @@
         }
       }
       if (hasComplete || !hasAnyValidMove(candidate)) continue;
+      if (!passesDifficultyConstraints(candidate, numColors)) continue;
 
       const solvedMoves = solvePuzzle(candidate, 7500);
       if (solvedMoves > 0) {
@@ -1056,6 +1148,18 @@
     }
 
     const fallback = generateByReversePours(numColors, rng);
+    for (let i = 0; i < numColors; i++) {
+      if (getMaxConsecutiveRun(fallback[i]) >= 3 && fallback[i].length >= 2) {
+        const partner = (i + 1) % numColors;
+        if (fallback[partner].length >= 2) {
+          const idxA = Math.floor(fallback[i].length / 2);
+          const idxB = Math.floor(fallback[partner].length / 2);
+          const tmp = fallback[i][idxA];
+          fallback[i][idxA] = fallback[partner][idxB];
+          fallback[partner][idxB] = tmp;
+        }
+      }
+    }
     const parEst = Math.max(numColors * 2, solvePuzzle(fallback, 9000));
     const mappedFallback = fallback.map((t) => t.map((cIdx) => chosenPalette[cIdx]));
     const hiddenMasks = generateMysteryMasks(
@@ -1181,7 +1285,12 @@
     blitzOver: false,
     blitzTransitioning: false,
     parMoves: 8,
+    maxMoves: 18,
     moves: 0,
+    classicTimeLimit: 45,
+    classicTimeLeft: 45,
+    classicTimedOut: false,
+    outOfMoves: false,
     extraTubesAdded: 0,
     initialTubes: [],
     initialHiddenMasks: [],
@@ -1377,6 +1486,26 @@
     }
   }
 
+  function syncClassicHudTimer() {
+    if (state.mode !== 'classic') return;
+    if (dom.classicTimerLabel) {
+      dom.classicTimerLabel.textContent = formatSecondsClock(state.classicTimeLeft);
+    }
+    if (dom.classicTimerPill) {
+      const secs = Math.ceil(Math.max(0, state.classicTimeLeft));
+      dom.classicTimerPill.classList.toggle('is-warning', secs <= 15 && secs > 10);
+      dom.classicTimerPill.classList.toggle('is-urgent', secs <= 10);
+    }
+  }
+
+  function hasAnyHiddenMysteryLayers() {
+    for (let i = 0; i < state.tubes.length; i++) {
+      const mask = state.tubes[i].hiddenMask;
+      if (mask && mask.some(Boolean)) return true;
+    }
+    return false;
+  }
+
   function syncHud() {
     const isBlitz = state.mode === 'blitz';
     dom.hudClassicPills.classList.toggle('hidden', isBlitz);
@@ -1390,13 +1519,21 @@
       dom.blitzMultBadge.textContent = `${state.blitzMultiplier.toFixed(1)}× BONUS`;
       dom.blitzHudBest.textContent = `BEST ${state.blitzBest}`;
     } else {
-      dom.levelLabel.textContent = `Level ${state.level}`;
-      dom.movesLabel.textContent = String(state.moves);
+      syncClassicHudTimer();
+      dom.levelLabel.textContent = `Lv ${state.level}`;
+      dom.movesLabel.textContent = `${state.moves}/${state.maxMoves}`;
+      if (dom.movesPill) {
+        const remMoves = Math.max(0, state.maxMoves - state.moves);
+        dom.movesPill.classList.toggle('is-warning', remMoves <= 5 && remMoves > 2);
+        dom.movesPill.classList.toggle('is-urgent', remMoves <= 2);
+      }
     }
 
     syncStartModalUI();
 
-    const blocked = (isBlitz && (state.blitzOver || state.blitzTransitioning)) || (!isBlitz && state.winTriggered);
+    const blocked =
+      (isBlitz && (state.blitzOver || state.blitzTransitioning)) ||
+      (!isBlitz && (state.winTriggered || state.classicTimedOut || state.outOfMoves));
     const canUndo = state.history.length > 0 && !state.pourAnim && !blocked;
     dom.btnUndo.disabled = !canUndo;
     dom.btnUndo.classList.toggle('is-disabled', !canUndo);
@@ -1407,6 +1544,12 @@
     const canAddTube = state.extraTubesAdded < MAX_EXTRA_TUBES && !blocked;
     dom.btnAddTube.disabled = !canAddTube;
     dom.btnAddTube.classList.toggle('is-disabled', !canAddTube);
+
+    if (dom.btnRevealMystery) {
+      const canReveal = !isBlitz && hasAnyHiddenMysteryLayers() && !blocked && !state.pourAnim;
+      dom.btnRevealMystery.disabled = !canReveal;
+      dom.btnRevealMystery.classList.toggle('is-disabled', !canReveal);
+    }
 
     const canShuffle = !blocked && !state.pourAnim;
     dom.btnShuffle.disabled = !canShuffle;
@@ -2381,24 +2524,24 @@
     const row2Count = twoRows ? total - row1Count : 0;
     const maxCols = Math.max(row1Count, row2Count);
 
-    const sidePad = Math.max(20, w * 0.06);
+    const sidePad = Math.max(14, w * 0.04);
     const availW = w - sidePad * 2;
-    const gapRatio = maxCols >= 6 ? 0.24 : 0.30;
+    const gapRatio = maxCols >= 6 ? 0.20 : 0.28;
 
     const maxWByWidth = availW / (maxCols + (maxCols - 1) * gapRatio);
 
-    const topHeadroomRatio = state.mode === 'blitz' ? 0.50 : 0.44;
-    const rowGapRatio = 0.35;
-    const bottomPad = 24;
+    const topHeadroomRatio = state.mode === 'blitz' ? 0.50 : 0.42;
+    const rowGapRatio = 0.32;
+    const bottomPad = 20;
     const heightUnits = twoRows
       ? 2 + topHeadroomRatio + rowGapRatio
       : 1 + topHeadroomRatio;
-    const maxTubeHByHeight = (h - bottomPad - 12) / heightUnits;
+    const maxTubeHByHeight = (h - bottomPad - 10) / heightUnits;
     const maxWByHeight = maxTubeHByHeight / 3.12;
 
-    const tubeW = Math.max(32, Math.min(54, maxWByWidth, maxWByHeight));
+    const tubeW = Math.max(28, Math.min(54, maxWByWidth, maxWByHeight));
     const tubeH = tubeW * 3.10;
-    const gapX = Math.max(10, Math.min(22, tubeW * gapRatio));
+    const gapX = Math.max(7, Math.min(22, tubeW * gapRatio));
 
     state.layout.tubeW = tubeW;
     state.layout.tubeH = tubeH;
@@ -2498,13 +2641,25 @@
     }
     safeSetStorage(LEVEL_STORAGE_KEY, String(state.unlockedLevel));
 
+    const numColors = getNumColorsForLevel(state.level);
+    state.maxMoves = getMaxMovesForLevel(numColors);
+    state.classicTimeLimit = getLevelTimeLimitSec(state.level, numColors);
+    state.classicTimeLeft = state.classicTimeLimit;
+    state.classicTimedOut = false;
+    state.outOfMoves = false;
+
     const generated = generateLevelBoard(state.level);
     applyBoardSetup(generated);
 
     dom.levelWinModal.classList.add('hidden');
     dom.blitzOverModal.classList.add('hidden');
+    dom.classicTimeUpModal?.classList.add('hidden');
+    dom.outOfMovesModal?.classList.add('hidden');
     computeBoardLayout();
     syncHud();
+    if (state.started) {
+      showToast(`Level ${state.level} • ${state.classicTimeLimit}s Time Limit`);
+    }
   }
 
   function loadBlitzWave(waveNum) {
@@ -2567,6 +2722,13 @@
     state.callouts = [];
     state.winTriggered = false;
     state.blitzTransitioning = false;
+    state.classicTimedOut = false;
+    state.outOfMoves = false;
+    if (state.mode === 'classic') {
+      state.classicTimeLeft = state.classicTimeLimit;
+    }
+    dom.classicTimeUpModal?.classList.add('hidden');
+    dom.outOfMovesModal?.classList.add('hidden');
 
     computeBoardLayout();
     syncHud();
@@ -2727,13 +2889,15 @@
       !state.started ||
       state.pourAnim ||
       state.adBusy ||
-      (state.mode === 'classic' && state.winTriggered) ||
+      (state.mode === 'classic' && (state.winTriggered || state.classicTimedOut || state.outOfMoves)) ||
       (state.mode === 'blitz' && (state.blitzOver || state.blitzTransitioning));
     if (blocked) return;
     if (!dom.startModal.classList.contains('hidden')) return;
     if (!dom.levelSelectModal.classList.contains('hidden')) return;
     if (!dom.levelWinModal.classList.contains('hidden')) return;
     if (!dom.blitzOverModal.classList.contains('hidden')) return;
+    if (dom.classicTimeUpModal && !dom.classicTimeUpModal.classList.contains('hidden')) return;
+    if (dom.outOfMovesModal && !dom.outOfMovesModal.classList.contains('hidden')) return;
 
     const rect = dom.gameCanvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -2806,13 +2970,16 @@
     }
   }
 
-  function handleUndo() {
+  function handleUndo(allowFromOutOfMoves = false) {
     const blocked =
       state.pourAnim ||
       state.adBusy ||
-      (state.mode === 'classic' && state.winTriggered) ||
+      (state.mode === 'classic' && (state.winTriggered || state.classicTimedOut || (state.outOfMoves && !allowFromOutOfMoves))) ||
       (state.mode === 'blitz' && (state.blitzOver || state.blitzTransitioning));
     if (blocked || state.history.length === 0) return;
+
+    state.outOfMoves = false;
+    dom.outOfMovesModal?.classList.add('hidden');
 
     const prev = state.history.pop();
     const prevExtra = Math.max(0, state.tubes.length - state.initialTubes.length);
@@ -2994,6 +3161,156 @@
     });
   }
 
+  function handleRevealMysteryBooster() {
+    const blocked =
+      state.mode !== 'classic' ||
+      state.pourAnim ||
+      state.adBusy ||
+      state.winTriggered ||
+      state.classicTimedOut ||
+      state.outOfMoves;
+    if (blocked || !hasAnyHiddenMysteryLayers()) return;
+
+    sound.playClick();
+    haptic('impact', 'light');
+    runRewardedAd('Reveal Mystery ? Layers', () => {
+      let revealed = 0;
+      state.tubes.forEach((tube, idx) => {
+        if (!tube.hiddenMask) return;
+        let tubeHadHidden = false;
+        for (let k = 0; k < tube.hiddenMask.length; k++) {
+          if (tube.hiddenMask[k]) {
+            tube.hiddenMask[k] = false;
+            revealed++;
+            tubeHadHidden = true;
+          }
+        }
+        if (tubeHadHidden) {
+          const r = state.layout.rects[idx];
+          if (r) {
+            state.shockwaves.push({
+              x: r.cx,
+              y: r.topY + state.layout.tubeH * 0.5,
+              r: 8,
+              maxR: state.layout.tubeW * 1.15,
+              life: 0,
+              maxLife: 0.48,
+              color: '#fde68a'
+            });
+          }
+        }
+      });
+      if (revealed > 0) {
+        sound.playMysteryReveal();
+        haptic('notify', 'success');
+        showToast('👁️ All mystery layers revealed!');
+      }
+      syncHud();
+    });
+  }
+
+  function triggerClassicTimeUp() {
+    if (state.mode !== 'classic' || state.classicTimedOut || state.winTriggered) return;
+    state.classicTimedOut = true;
+    state.classicTimeLeft = 0;
+    state.pourAnim = null;
+    state.selectedIdx = -1;
+    syncHud();
+    if (dom.classicTimeUpDesc) {
+      dom.classicTimeUpDesc.textContent = `Time limit (${state.classicTimeLimit}s) expired on Level ${state.level}.`;
+    }
+    dom.classicTimeUpModal?.classList.remove('hidden');
+    sound.playTimeUp();
+    haptic('notify', 'warning');
+  }
+
+  function handleClassicExtraTimeAd() {
+    if (!state.classicTimedOut || state.adBusy) return;
+    sound.playClick();
+    haptic('impact', 'light');
+    runRewardedAd('+30s Extra Time', () => {
+      state.classicTimeLeft = 30;
+      state.classicTimedOut = false;
+      dom.classicTimeUpModal?.classList.add('hidden');
+      sound.playCorkPop();
+      haptic('notify', 'success');
+      showToast('⏱️ +30s Extra Time added!');
+      syncHud();
+    });
+  }
+
+  function triggerOutOfMovesModal(reason) {
+    if (state.mode !== 'classic' || state.outOfMoves || state.winTriggered || state.classicTimedOut) return;
+    state.outOfMoves = true;
+    state.selectedIdx = -1;
+    syncHud();
+
+    if (dom.outOfMovesHeading) {
+      dom.outOfMovesHeading.textContent = reason === 'deadlock' ? 'NO VALID POURS!' : 'OUT OF MOVES!';
+    }
+    if (dom.outOfMovesDesc) {
+      dom.outOfMovesDesc.textContent =
+        reason === 'deadlock'
+          ? 'No valid liquid pours remain on the board.'
+          : `You reached the ${state.maxMoves}-move limit for Level ${state.level}.`;
+    }
+    if (dom.btnOutOfMovesUndo) {
+      dom.btnOutOfMovesUndo.disabled = state.history.length === 0;
+    }
+    if (dom.btnAdExtraTubeModal) {
+      dom.btnAdExtraTubeModal.disabled = state.extraTubesAdded >= MAX_EXTRA_TUBES;
+    }
+    dom.outOfMovesModal?.classList.remove('hidden');
+    sound.playTimeUp();
+    haptic('notify', 'warning');
+  }
+
+  function checkDeadlockOrOutOfMoves() {
+    if (state.mode !== 'classic' || state.winTriggered || state.classicTimedOut || state.outOfMoves) return;
+    const raw = state.tubes.map((t) => t.layers);
+    if (isBoardSolved(raw)) return;
+    if (!hasAnyValidMove(raw)) {
+      triggerOutOfMovesModal('deadlock');
+    } else if (state.moves >= state.maxMoves) {
+      triggerOutOfMovesModal('moves');
+    }
+  }
+
+  function handleAdExtraMoves() {
+    if (!state.outOfMoves || state.adBusy) return;
+    sound.playClick();
+    haptic('impact', 'light');
+    runRewardedAd('+5 Extra Moves', () => {
+      state.maxMoves += 5;
+      state.outOfMoves = false;
+      dom.outOfMovesModal?.classList.add('hidden');
+      sound.playCorkPop();
+      haptic('notify', 'success');
+      showToast('✨ +5 Extra Moves added!');
+      syncHud();
+    });
+  }
+
+  function handleAdExtraTubeFromModal() {
+    if (!state.outOfMoves || state.adBusy || state.extraTubesAdded >= MAX_EXTRA_TUBES) return;
+    sound.playClick();
+    haptic('impact', 'light');
+    runRewardedAd('+1 Extra Crystal Tube', () => {
+      state.extraTubesAdded += 1;
+      state.tubes.push(makeTubeObj([]));
+      if (state.moves >= state.maxMoves) {
+        state.maxMoves += 3;
+      }
+      state.outOfMoves = false;
+      dom.outOfMovesModal?.classList.add('hidden');
+      computeBoardLayout();
+      sound.playCorkPop();
+      haptic('notify', 'success');
+      showToast('+1 Extra Tube added!');
+      syncHud();
+    });
+  }
+
   function handleShuffleBooster() {
     const blocked =
       state.pourAnim ||
@@ -3100,6 +3417,7 @@
       if (state.blitzTransitioning || state.blitzOver) return;
       state.blitzTransitioning = true;
       state.blitzWavesCleared += 1;
+      state.blitzTimeLeft += 3;
       const waveBonus = Math.round(250 * state.blitzMultiplier);
       state.blitzScore += waveBonus;
       state.blitzMultiplier = Math.min(5.0, +(state.blitzMultiplier + 0.5).toFixed(1));
@@ -3112,7 +3430,7 @@
       const midX = state.layout.w * 0.5;
       const midY = Math.max(64, state.layout.h * 0.25);
       state.callouts.push({
-        text: `WAVE ${state.blitzWave} CLEAR! +${waveBonus}`,
+        text: `WAVE ${state.blitzWave} CLEAR! +3s`,
         x: midX,
         y: midY,
         life: 0,
@@ -3175,6 +3493,30 @@
   // =========================================================================
   // MAIN GAME STAGE RENDER & ANIMATION LOOP
   // =========================================================================
+  function updateClassicClock(dt) {
+    if (state.mode !== 'classic' || !state.started) return;
+    if (state.winTriggered || state.classicTimedOut || state.outOfMoves || state.adBusy) return;
+    if (!dom.startModal.classList.contains('hidden')) return;
+    if (!dom.levelSelectModal.classList.contains('hidden')) return;
+    if (!dom.levelWinModal.classList.contains('hidden')) return;
+    if (dom.classicTimeUpModal && !dom.classicTimeUpModal.classList.contains('hidden')) return;
+    if (dom.outOfMovesModal && !dom.outOfMovesModal.classList.contains('hidden')) return;
+    if (!dom.adModal.classList.contains('hidden')) return;
+
+    const prevSec = Math.ceil(state.classicTimeLeft);
+    state.classicTimeLeft = Math.max(0, state.classicTimeLeft - dt);
+    const curSec = Math.ceil(state.classicTimeLeft);
+    if (curSec !== prevSec) {
+      syncClassicHudTimer();
+      if (curSec <= 10 && curSec > 0) {
+        sound.playTimerTick();
+      }
+    }
+    if (state.classicTimeLeft <= 0) {
+      triggerClassicTimeUp();
+    }
+  }
+
   function updateBlitzClock(dt) {
     if (state.mode !== 'blitz' || !state.started) return;
     if (state.blitzOver || state.blitzTransitioning || state.adBusy) return;
@@ -3330,6 +3672,7 @@
         activePourState = null;
         syncHud();
         checkAndTriggerWin();
+        checkDeadlockOrOutOfMoves();
       }
     }
 
@@ -3772,6 +4115,43 @@
       handleAddExtraTube();
     });
 
+    dom.btnRevealMystery?.addEventListener('click', () => {
+      sound.unlock();
+      handleRevealMysteryBooster();
+    });
+
+    dom.btnClassicExtraTime?.addEventListener('click', () => {
+      sound.unlock();
+      handleClassicExtraTimeAd();
+    });
+
+    dom.btnClassicTimeRetry?.addEventListener('click', () => {
+      sound.unlock();
+      sound.playClick();
+      loadLevel(state.level);
+    });
+
+    dom.btnAdExtraMoves?.addEventListener('click', () => {
+      sound.unlock();
+      handleAdExtraMoves();
+    });
+
+    dom.btnAdExtraTubeModal?.addEventListener('click', () => {
+      sound.unlock();
+      handleAdExtraTubeFromModal();
+    });
+
+    dom.btnOutOfMovesUndo?.addEventListener('click', () => {
+      sound.unlock();
+      handleUndo(true);
+    });
+
+    dom.btnOutOfMovesRetry?.addEventListener('click', () => {
+      sound.unlock();
+      sound.playClick();
+      loadLevel(state.level);
+    });
+
     dom.btnShuffle.addEventListener('click', () => {
       sound.unlock();
       handleShuffleBooster();
@@ -3803,6 +4183,7 @@
     lastFrameMs = nowMs;
     const nowSec = nowMs / 1000;
 
+    updateClassicClock(dt);
     updateBlitzClock(dt);
     renderHeroCanvas(nowSec, dt);
     renderGameCanvas(nowSec, dt);

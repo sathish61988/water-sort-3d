@@ -265,9 +265,19 @@ body {
 }
 
 .hud-timer-pill.is-urgent {
+  border-color: rgba(251, 113, 133, 0.92);
+  background: linear-gradient(165deg, rgba(127, 29, 29, 0.88), rgba(69, 10, 10, 0.94));
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.42), 0 0 6px rgba(250, 204, 21, 0.35);
+  animation: timerUrgentPulse 0.65s ease-in-out infinite alternate;
+}
+
+.hud-moves-pill.is-warning {
+  border-color: rgba(251, 191, 36, 0.85);
+}
+
+.hud-moves-pill.is-urgent {
   border-color: rgba(251, 113, 133, 0.9);
   background: linear-gradient(165deg, rgba(127, 29, 29, 0.85), rgba(69, 10, 10, 0.92));
-  animation: timerUrgentPulse 0.7s ease-in-out infinite alternate;
 }
 
 .hud-timer-pill.is-urgent .hud-timer-val {
@@ -545,9 +555,9 @@ body {
   flex: 0 0 auto;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-  padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  padding: 6px 10px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 
 .booster-pill {
@@ -1499,7 +1509,7 @@ body {
    Compact / Narrow Viewport Guards
    ========================================================================== */
 
-@media (max-width: 365px) {
+@media (max-width: 400px) {
   .top-hud {
     padding-inline: 8px;
     gap: 4px;
@@ -1512,37 +1522,47 @@ body {
   }
 
   .hud-pill {
-    height: 33px;
-    padding-inline: 8px;
-    gap: 4px;
+    height: 32px;
+    padding-inline: 6px;
+    gap: 3px;
+  }
+
+  .hud-caption {
+    display: none;
   }
 
   .hud-level-text {
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .hud-moves-val,
   .hud-timer-val {
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
 
   .hud-icon-btn {
-    width: 33px;
-    height: 33px;
+    width: 31px;
+    height: 31px;
   }
 
   .hud-icon-btn svg {
-    width: 15.5px;
-    height: 15.5px;
+    width: 15px;
+    height: 15px;
   }
 
   .booster-dock {
-    gap: 7px;
-    padding-inline: 9px;
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .booster-pill {
+    min-height: 54px;
+    padding: 7px 4px 6px;
+    border-radius: 15px;
   }
 
   .booster-label {
-    font-size: 10.5px;
+    font-size: 9.8px;
   }
 
   .vessel-name {

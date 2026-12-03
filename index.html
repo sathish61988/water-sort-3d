@@ -105,9 +105,14 @@
             </span>
           </button>
 
-          <div class="hud-pill hud-moves-pill" aria-live="polite" title="Moves Made">
+          <div class="hud-pill hud-moves-pill" aria-live="polite" title="Moves Made / Move Limit">
             <span class="hud-caption">Moves</span>
-            <strong id="movesLabel" class="hud-moves-val">0</strong>
+            <strong id="movesLabel" class="hud-moves-val">0/18</strong>
+          </div>
+
+          <div id="classicTimerPill" class="hud-pill hud-timer-pill" aria-live="polite" title="Level Time Remaining">
+            <span class="hud-timer-bolt" aria-hidden="true">⏱️</span>
+            <strong id="classicTimerLabel" class="hud-timer-val">00:45</strong>
           </div>
         </div>
 
@@ -185,6 +190,17 @@
           </svg>
         </span>
         <span class="booster-label">+1 Extra Tube</span>
+      </button>
+
+      <button id="btnRevealMystery" class="booster-pill booster-pill-ad" type="button" title="Reveal Mystery ? Layers (Watch Ad)" aria-label="Reveal Mystery Layers (Ad)">
+        <span class="booster-badge booster-badge-ad">AD</span>
+        <span class="booster-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <circle cx="12" cy="12" r="2.8" fill="#f7d574" fill-opacity="0.32" stroke="#f7d574" stroke-width="1.7" />
+          </svg>
+        </span>
+        <span class="booster-label">Reveal ?</span>
       </button>
 
       <button id="btnShuffle" class="booster-pill booster-pill-ad" type="button" title="Shuffle Colors (Watch Ad)" aria-label="Shuffle Colors (Ad)">
@@ -440,6 +456,67 @@
             </span>
             <span>Share Blitz Score on Telegram</span>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGN TIME'S UP MODAL -->
+    <div id="classicTimeUpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="classicTimeUpHeading">
+      <div class="modal-card win-card">
+        <div class="conservatory-crest">
+          <span class="crest-dot" aria-hidden="true"></span>
+          <span>SANCTUARY CLOCK</span>
+          <span class="crest-dot" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="classicTimeUpHeading" class="win-title">TIME'S UP!</h2>
+        <p id="classicTimeUpDesc" class="ad-desc">The hourglass ran dry on this crystal puzzle.</p>
+
+        <div class="modal-actions">
+          <button id="btnClassicExtraTime" class="cta-btn cta-play" type="button">
+            <span>⏱️ +30s Extra Time (Ad)</span>
+          </button>
+
+          <button id="btnClassicTimeRetry" class="mode-btn mode-btn-levels" type="button">
+            <span class="mode-btn-ico" aria-hidden="true">↻</span>
+            <span class="mode-btn-text"><strong>Retry Level</strong></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUT OF MOVES / DEADLOCK MODAL -->
+    <div id="outOfMovesModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="outOfMovesHeading">
+      <div class="modal-card win-card">
+        <div class="conservatory-crest">
+          <span class="crest-dot" aria-hidden="true"></span>
+          <span>STRATEGY CHECK</span>
+          <span class="crest-dot" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="outOfMovesHeading" class="win-title">OUT OF MOVES!</h2>
+        <p id="outOfMovesDesc" class="ad-desc">No valid moves remain on the crystal rack.</p>
+
+        <div class="modal-actions">
+          <button id="btnAdExtraMoves" class="cta-btn cta-play" type="button">
+            <span>✨ +5 Moves (Ad)</span>
+          </button>
+
+          <button id="btnAdExtraTubeModal" class="cta-btn cta-telegram" type="button">
+            <span>🧪 +1 Extra Tube (Ad)</span>
+          </button>
+
+          <div class="mode-grid">
+            <button id="btnOutOfMovesUndo" class="mode-btn mode-btn-levels" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">↩️</span>
+              <span class="mode-btn-text"><strong>Undo</strong></span>
+            </button>
+
+            <button id="btnOutOfMovesRetry" class="mode-btn mode-btn-levels" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">↻</span>
+              <span class="mode-btn-text"><strong>Retry Level</strong></span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
