@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#052424" />
+  <title>Water Sort 3D — Royal Emerald Crystal Sanctuary</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://libtl.com/sdk.js" data-zone="12401858" data-sdk="show_12401858"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Royal Emerald & Burnished Gold Crystal Sanctuary Backdrop -->
+    <div class="sanctuary-backdrop" aria-hidden="true">
+      <div class="radial-depth-glow"></div>
+
+      <!-- Ornate Stained-Glass Conservatory Arch & Burnished Gold Mullions -->
+      <div class="conservatory-arch-svg">
+        <svg viewBox="0 0 440 900" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="goldFrame" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff0b5" stop-opacity="0.72" />
+              <stop offset="42%" stop-color="#d6a23e" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#7c5716" stop-opacity="0.22" />
+            </linearGradient>
+            <radialGradient id="roseFacet" cx="50%" cy="22%" r="45%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28" />
+              <stop offset="45%" stop-color="#2dd4bf" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#052424" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="stainedPaneLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.18" />
+              <stop offset="60%" stop-color="#0d9488" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#052424" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="stainedPaneRight" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f6d57a" stop-opacity="0.16" />
+              <stop offset="60%" stop-color="#14b8a6" stop-opacity="0.07" />
+              <stop offset="100%" stop-color="#052424" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="220" cy="185" rx="220" ry="200" fill="url(#roseFacet)" />
+          <path d="M 24 880 L 24 190 A 196 184 0 0 1 416 190 L 416 880 Z" fill="url(#stainedPaneLeft)" stroke="url(#goldFrame)" stroke-width="1.6" />
+          <path d="M 68 880 L 68 198 A 152 146 0 0 1 372 198 L 372 880" fill="url(#stainedPaneRight)" stroke="url(#goldFrame)" stroke-width="1.2" />
+          <path d="M 122 880 L 122 206 A 98 96 0 0 1 318 206 L 318 880" fill="none" stroke="url(#goldFrame)" stroke-width="1" />
+
+          <circle cx="220" cy="148" r="54" fill="none" stroke="url(#goldFrame)" stroke-width="1.2" />
+          <circle cx="220" cy="148" r="30" fill="none" stroke="url(#goldFrame)" stroke-width="0.9" />
+          <line x1="220" y1="0" x2="220" y2="880" stroke="url(#goldFrame)" stroke-width="1.1" stroke-opacity="0.55" />
+          <line x1="158" y1="148" x2="282" y2="148" stroke="url(#goldFrame)" stroke-width="0.9" stroke-opacity="0.5" />
+          <line x1="178" y1="106" x2="262" y2="190" stroke="url(#goldFrame)" stroke-width="0.8" stroke-opacity="0.45" />
+          <line x1="262" y1="106" x2="178" y2="190" stroke="url(#goldFrame)" stroke-width="0.8" stroke-opacity="0.45" />
+          <path d="M 24 228 Q 220 172 416 228" fill="none" stroke="url(#goldFrame)" stroke-width="1.1" />
+          <path d="M 24 445 Q 220 422 416 445" fill="none" stroke="url(#goldFrame)" stroke-width="0.8" stroke-opacity="0.45" />
+        </svg>
+      </div>
+
+      <div class="volumetric-ray ray-1"></div>
+      <div class="volumetric-ray ray-2"></div>
+      <div class="volumetric-ray ray-3"></div>
+
+      <svg class="botanical-silhouette leaf-top-left" viewBox="0 0 180 200" fill="none" focusable="false">
+        <path d="M-8 10 C34 14 78 38 96 84 C62 82 26 62 -8 10Z" fill="#031918" fill-opacity="0.58" />
+        <path d="M12 -10 C54 6 106 24 134 62 C92 66 48 44 12 -10Z" fill="#041e1d" fill-opacity="0.48" />
+        <path d="M-12 58 C26 66 64 98 76 142 C36 134 6 104 -12 58Z" fill="#041e1d" fill-opacity="0.44" />
+        <path d="M40 8 C78 18 118 46 128 88 C92 84 62 56 40 8Z" fill="#0b3b36" fill-opacity="0.35" />
+      </svg>
+
+      <svg class="botanical-silhouette leaf-top-right" viewBox="0 0 180 200" fill="none" focusable="false">
+        <path d="M188 12 C146 16 102 42 84 88 C118 86 154 64 188 12Z" fill="#031918" fill-opacity="0.58" />
+        <path d="M168 -10 C124 8 74 26 46 66 C88 68 132 46 168 -10Z" fill="#041e1d" fill-opacity="0.48" />
+        <path d="M192 62 C154 70 116 100 104 146 C144 138 174 108 192 62Z" fill="#041e1d" fill-opacity="0.44" />
+      </svg>
+
+      <div class="sanctuary-vignette"></div>
+    </div>
+
+    <!-- COMPACT TOP HUD -->
+    <header class="top-hud" aria-label="Game Navigation and Status">
+      <div class="hud-left-group">
+        <button id="btnHome" class="hud-icon-btn hud-home-btn" type="button" title="Home" aria-label="Return to Home">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10.8 12 4.2l8 6.6v8.2a1.4 1.4 0 0 1-1.4 1.4h-4.1v-5.2a1.2 1.2 0 0 0-1.2-1.2h-2.6a1.2 1.2 0 0 0-1.2 1.2v5.2H5.4A1.4 1.4 0 0 1 4 19v-8.2Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="currentColor" fill-opacity="0.14" />
+          </svg>
+        </button>
+
+        <!-- Classic Campaign Pills -->
+        <div id="hudClassicPills" class="hud-mode-pills">
+          <button id="btnLevelSelect" class="hud-pill hud-level-pill" type="button" title="Select Level" aria-label="Open Level Select">
+            <span class="hud-grid-ico" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <rect x="1.5" y="1.5" width="5.2" height="5.2" rx="1.4" />
+                <rect x="9.3" y="1.5" width="5.2" height="5.2" rx="1.4" />
+                <rect x="1.5" y="9.3" width="5.2" height="5.2" rx="1.4" />
+                <rect x="9.3" y="9.3" width="5.2" height="5.2" rx="1.4" />
+              </svg>
+            </span>
+            <span id="levelLabel" class="hud-level-text">Level 1</span>
+            <span class="hud-chevron-ico" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="m4.2 6.2 3.8 3.8 3.8-3.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <div class="hud-pill hud-moves-pill" aria-live="polite" title="Moves Made">
+            <span class="hud-caption">Moves</span>
+            <strong id="movesLabel" class="hud-moves-val">0</strong>
+          </div>
+        </div>
+
+        <!-- 60s Speed Blitz Pills -->
+        <div id="hudBlitzPills" class="hud-mode-pills hidden">
+          <div id="blitzTimerPill" class="hud-pill hud-timer-pill" aria-live="polite" title="Time Remaining">
+            <span class="hud-timer-bolt" aria-hidden="true">⚡</span>
+            <strong id="blitzTimerLabel" class="hud-timer-val">01:00</strong>
+          </div>
+
+          <div class="hud-pill hud-score-pill" aria-live="polite" title="Blitz Score">
+            <span class="hud-caption">Score</span>
+            <strong id="blitzScoreLabel" class="hud-moves-val">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <button id="btnRestart" class="hud-icon-btn" type="button" title="Restart Level" aria-label="Restart Level">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.8 11.4a7.4 7.4 0 1 1 2.1 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M4.6 6.8v4.8h4.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+
+        <button id="btnMusic" class="hud-icon-btn" type="button" aria-pressed="false" title="Toggle Music" aria-label="Toggle Music">
+          <svg class="ico-music" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9 17.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm10-2a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z" stroke="currentColor" stroke-width="1.9" />
+            <path d="M9 17.5V6.6l10-2v10.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M9 10.2 19 8.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <line class="mute-slash" x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <button id="btnSfx" class="hud-icon-btn" type="button" aria-pressed="false" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+          <svg class="ico-sfx" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.5 9.5v5h3.7l4.6 3.9V5.6L8.2 9.5H4.5Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+            <path class="sfx-waves" d="M16 8.8a4.6 4.6 0 0 1 0 6.4M18.6 6.3a8.2 8.2 0 0 1 0 11.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            <line class="mute-slash" x1="4.5" y1="4.5" x2="19.5" y2="19.5" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- CENTER STAGE -->
+    <main class="stage-area" aria-label="Crystal Tubes Puzzle Stage">
+      <div id="blitzBanner" class="blitz-banner hidden" aria-live="polite">
+        <span id="blitzWaveText" class="blitz-banner-wave">WAVE 1</span>
+        <span id="blitzMultBadge" class="blitz-banner-mult">1.0× BONUS</span>
+        <span id="blitzHudBest" class="blitz-banner-best">BEST 0</span>
+      </div>
+      <canvas id="gameCanvas" class="game-canvas" aria-label="Water Sort 3D Puzzle Board"></canvas>
+    </main>
+
+    <!-- BOTTOM BOOSTER DOCK -->
+    <footer class="booster-dock" aria-label="Puzzle Boosters">
+      <button id="btnUndo" class="booster-pill" type="button" title="Undo Last Pour" aria-label="Undo Last Move">
+        <span id="undoCountBadge" class="booster-badge booster-badge-count">0</span>
+        <span class="booster-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M9 8.2H5.2V4.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M5.5 8.2A7.5 7.5 0 1 1 7 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="booster-label">Undo</span>
+      </button>
+
+      <button id="btnAddTube" class="booster-pill booster-pill-ad" type="button" title="+1 Extra Tube (Watch Ad)" aria-label="+1 Extra Tube (Ad)">
+        <span class="booster-badge booster-badge-ad">AD</span>
+        <span class="booster-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 4.5h6M8.5 4.5v10.2a2.5 2.5 0 0 0 5 0V4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.8 11.5h4.4v3.2a2.2 2.2 0 0 1-4.4 0v-3.2Z" fill="#2dd4bf" fill-opacity="0.45" />
+            <path d="M18.2 7.5v5M15.7 10h5" stroke="#f7d574" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="booster-label">+1 Extra Tube</span>
+      </button>
+
+      <button id="btnShuffle" class="booster-pill booster-pill-ad" type="button" title="Shuffle Colors (Watch Ad)" aria-label="Shuffle Colors (Ad)">
+        <span class="booster-badge booster-badge-ad">AD</span>
+        <span class="booster-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7.5h3.2c1.4 0 2.6.7 3.4 1.9l2.8 5.2c.8 1.2 2 1.9 3.4 1.9H20" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+            <path d="M4 16.5h3.2c1.4 0 2.6-.7 3.4-1.9l.5-.9M13.3 10.2l.1-.2c.8-1.2 2-1.9 3.4-1.9H20" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" />
+            <path d="m17.8 5.4 2.4 2.6-2.4 2.5M17.8 14l2.4 2.5-2.4 2.5" stroke="#f7d574" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="booster-label">Shuffle Colors</span>
+      </button>
+    </footer>
+
+    <!-- RICH MULTI-OPTION START MODAL -->
+    <div id="startModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+      <div class="modal-card start-card">
+        <!-- Top Progress Pill Strip -->
+        <div class="home-progress-strip">
+          <span id="homeStarsCount" class="progress-chip progress-stars" title="Total Earned Stars">★ 0/150</span>
+          <span id="homeLevelBadge" class="progress-chip progress-level" title="Current Unlocked Level">LEVEL 1</span>
+        </div>
+
+        <h1 id="startTitle" class="start-title">
+          <span class="title-main">WATER SORT</span>
+          <span class="title-3d-pill">3D</span>
+        </h1>
+
+        <div class="hero-vitrine">
+          <div class="hero-sun-halo" aria-hidden="true"></div>
+          <canvas id="heroTubeCanvas" width="320" height="128" aria-label="Animated 3D glowing liquid glass vessels"></canvas>
+          <div class="hero-marble-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- Primary Campaign CTA -->
+        <div class="modal-actions">
+          <button id="btnPlay" class="cta-btn cta-play" type="button">
+            <span class="cta-play-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7.4 5.2c0-.9 1-1.5 1.8-1l10.2 6.8c.7.5.7 1.5 0 2L9.2 19.8c-.8.5-1.8-.1-1.8-1V5.2Z" />
+              </svg>
+            </span>
+            <span>PLAY LEVEL <span id="startPlayLevel">1</span></span>
+          </button>
+
+          <!-- 2-Column Secondary Mode Grid -->
+          <div class="mode-grid">
+            <button id="btnTimedMode" class="mode-btn mode-btn-blitz" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">⚡</span>
+              <span class="mode-btn-text">
+                <strong>60s Speed Blitz</strong>
+                <small id="homeBlitzBestLabel">Best: 0</small>
+              </span>
+            </button>
+
+            <button id="btnOpenLevels" class="mode-btn mode-btn-levels" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">🗺️</span>
+              <span class="mode-btn-text">
+                <strong>Levels Map</strong>
+                <small>1–50 Atlas</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Vessel Skin Selector Strip -->
+        <div class="vessel-section">
+          <div class="vessel-section-label">VESSEL SKIN</div>
+          <div id="vesselSelector" class="vessel-selector" role="radiogroup" aria-label="Vessel Skin">
+            <button id="skinCardClassic" class="vessel-card is-selected" data-skin="classic" type="button" role="radio" aria-checked="true">
+              <span class="vessel-badge vessel-badge-check" aria-hidden="true">✓</span>
+              <svg class="vessel-thumb" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+                <rect x="8.5" y="4" width="11" height="3.2" rx="1.6" fill="#fde68a" />
+                <path d="M9.5 7.2h9v17.5a4.5 4.5 0 0 1-9 0V7.2Z" fill="#2dd4bf" fill-opacity="0.34" stroke="#f7e29c" stroke-width="1.5" />
+                <path d="M10.5 17h7v7.5a3.5 3.5 0 0 1-7 0V17Z" fill="#34d399" />
+              </svg>
+              <span class="vessel-name">Classic Crystal</span>
+            </button>
+
+            <button id="skinCardDiamond" class="vessel-card is-locked" data-skin="diamond" type="button" role="radio" aria-checked="false">
+              <span class="vessel-badge vessel-badge-ad">AD</span>
+              <svg class="vessel-thumb" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+                <rect x="10.2" y="4" width="7.6" height="2.8" rx="1.4" fill="#fde68a" />
+                <path d="M11 6.8h6l1 4.2 5.2 6.8-5.6 13.4H10.4L4.8 17.8 10 11l1-4.2Z" fill="#60a5fa" fill-opacity="0.32" stroke="#f7e29c" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M6.8 18.4h14.4l-4.2 11.4H11L6.8 18.4Z" fill="#38bdf8" fill-opacity="0.85" />
+              </svg>
+              <span class="vessel-name">Diamond Flask</span>
+            </button>
+
+            <button id="skinCardHeart" class="vessel-card is-locked" data-skin="heart" type="button" role="radio" aria-checked="false">
+              <span class="vessel-badge vessel-badge-ad">AD</span>
+              <svg class="vessel-thumb" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+                <rect x="10.4" y="4" width="7.2" height="2.8" rx="1.4" fill="#fde68a" />
+                <path d="M11.2 6.8h5.6v3.8c3.6-1.4 7.6 1.2 7.6 5.4 0 5.4-6.4 11.2-10.4 15.2-4-4-10.4-9.8-10.4-15.2 0-4.2 4-6.8 7.6-5.4V6.8Z" fill="#f472b6" fill-opacity="0.30" stroke="#f7e29c" stroke-width="1.5" stroke-linejoin="round" />
+                <path d="M5.4 18.2c1.4 4.2 5.4 8.2 8.6 11.4 3.2-3.2 7.2-7.2 8.6-11.4H5.4Z" fill="#ec4899" fill-opacity="0.85" />
+              </svg>
+              <span class="vessel-name">Heart Elixir</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btnShareTg" class="cta-btn cta-telegram cta-telegram-compact" type="button">
+          <span class="cta-tg-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.2 4.3c.4-.2.8.2.7.6l-3.1 14.7c-.1.5-.7.7-1.1.4l-4.5-3.3-2.4 2.3c-.3.3-.8.1-.9-.3l-.6-4.4L18.4 7l-10.6 6.2-4.2-1.4c-.5-.2-.5-.9 0-1.1L21.2 4.3Z" />
+            </svg>
+          </span>
+          <span>Challenge Friends on Telegram</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECT MODAL (Levels 1-50) -->
+    <div id="levelSelectModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="levelSelectHeading">
+      <div class="modal-card level-select-card">
+        <div class="level-select-header">
+          <div class="level-select-title-group">
+            <span class="conservatory-crest">SANCTUARY ATLAS</span>
+            <h2 id="levelSelectHeading" class="level-select-heading">SELECT LEVEL</h2>
+          </div>
+          <div class="level-select-meta">
+            <span id="levelSelectStars" class="total-stars-pill" title="Total Earned Stars">★ 0 / 150</span>
+            <button id="btnCloseLevelSelect" class="modal-close-btn" type="button" title="Close" aria-label="Close Level Select">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m6.5 6.5 11 11m0-11-11 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-grid-scroll">
+          <div id="levelSelectGrid" class="level-select-grid" role="list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLASSIC LEVEL COMPLETE MODAL -->
+    <div id="levelWinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="winHeading">
+      <div class="modal-card win-card">
+        <div class="conservatory-crest win-crest">
+          <span class="crest-dot" aria-hidden="true"></span>
+          <span>VESSELS HARMONIZED</span>
+          <span class="crest-dot" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="winHeading" class="win-title">LEVEL COMPLETE</h2>
+
+        <div id="winStars" class="stars-display" aria-label="3-Star Rating">
+          <div id="winStar1" class="star-slot earned" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path d="M18 3.2 22.3 12l9.7 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4L18 3.2Z" />
+            </svg>
+          </div>
+          <div id="winStar2" class="star-slot star-center earned" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path d="M18 3.2 22.3 12l9.7 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4L18 3.2Z" />
+            </svg>
+          </div>
+          <div id="winStar3" class="star-slot earned" aria-hidden="true">
+            <svg viewBox="0 0 36 36">
+              <path d="M18 3.2 22.3 12l9.7 1.4-7 6.8 1.7 9.6-8.7-4.6-8.7 4.6 1.7-9.6-7-6.8 9.7-1.4L18 3.2Z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="win-stats-row">
+          <div class="win-stat-tile">
+            <span class="win-stat-label">Level</span>
+            <strong id="winLevelValue" class="win-stat-value">1</strong>
+          </div>
+          <div class="win-stat-tile">
+            <span class="win-stat-label">Moves</span>
+            <strong id="winMovesValue" class="win-stat-value">0</strong>
+          </div>
+          <div class="win-stat-tile">
+            <span class="win-stat-label">Score</span>
+            <strong id="winScoreValue" class="win-stat-value">100</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnNextLevel" class="cta-btn cta-play" type="button">
+            <span>NEXT LEVEL</span>
+            <span class="cta-arrow-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+          </button>
+
+          <button id="btnShareScoreTg" class="cta-btn cta-telegram" type="button">
+            <span class="cta-tg-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.2 4.3c.4-.2.8.2.7.6l-3.1 14.7c-.1.5-.7.7-1.1.4l-4.5-3.3-2.4 2.3c-.3.3-.8.1-.9-.3l-.6-4.4L18.4 7l-10.6 6.2-4.2-1.4c-.5-.2-.5-.9 0-1.1L21.2 4.3Z" />
+              </svg>
+            </span>
+            <span>Share Score on Telegram</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 60s SPEED BLITZ TIMEOUT MODAL -->
+    <div id="blitzOverModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="blitzOverHeading">
+      <div class="modal-card win-card">
+        <div class="conservatory-crest">
+          <span class="crest-dot" aria-hidden="true"></span>
+          <span>60s SPEED BLITZ</span>
+          <span class="crest-dot" aria-hidden="true"></span>
+        </div>
+
+        <h2 id="blitzOverHeading" class="win-title">TIME'S UP!</h2>
+
+        <div class="win-stats-row">
+          <div class="win-stat-tile">
+            <span class="win-stat-label">Score</span>
+            <strong id="blitzFinalScore" class="win-stat-value">0</strong>
+          </div>
+          <div class="win-stat-tile win-stat-tile-best">
+            <span class="win-stat-label">Best</span>
+            <strong id="blitzBestScore" class="win-stat-value">0</strong>
+            <span id="blitzNewBestBadge" class="new-best-pill hidden">NEW!</span>
+          </div>
+          <div class="win-stat-tile">
+            <span class="win-stat-label">Waves</span>
+            <strong id="blitzWavesCleared" class="win-stat-value">0</strong>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnBlitzExtraTime" class="cta-btn cta-play" type="button">
+            <span>⚡ +30s Extra Time (Ad)</span>
+          </button>
+
+          <div class="mode-grid">
+            <button id="btnBlitzRetry" class="mode-btn mode-btn-levels" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">↻</span>
+              <span class="mode-btn-text"><strong>Play Again</strong></span>
+            </button>
+
+            <button id="btnBlitzHome" class="mode-btn mode-btn-levels" type="button">
+              <span class="mode-btn-ico" aria-hidden="true">🏠</span>
+              <span class="mode-btn-text"><strong>Home</strong></span>
+            </button>
+          </div>
+
+          <button id="btnBlitzShareTg" class="cta-btn cta-telegram cta-telegram-compact" type="button">
+            <span class="cta-tg-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21.2 4.3c.4-.2.8.2.7.6l-3.1 14.7c-.1.5-.7.7-1.1.4l-4.5-3.3-2.4 2.3c-.3.3-.8.1-.9-.3l-.6-4.4L18.4 7l-10.6 6.2-4.2-1.4c-.5-.2-.5-.9 0-1.1L21.2 4.3Z" />
+              </svg>
+            </span>
+            <span>Share Blitz Score on Telegram</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCALHOST / FALLBACK REWARDED AD OVERLAY -->
+    <div id="adModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+      <div class="modal-card ad-card">
+        <div class="ad-card-top">
+          <span class="booster-badge booster-badge-ad">REWARDED AD</span>
+          <span id="adCountdown" class="ad-countdown">3s</span>
+        </div>
+        <h3 id="adTitle" class="ad-title">ROYAL CRYSTAL BOOST</h3>
+        <p id="adDesc" class="ad-desc">Preparing your sanctuary booster...</p>
+        <div class="ad-progress-track">
+          <div id="adProgressFill" class="ad-progress-fill"></div>
+        </div>
+        <button id="btnAdClaim" class="cta-btn cta-play" type="button" disabled>
+          <span>CLAIM REWARD</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NON-BLOCKING CRYSTAL TOAST -->
+    <div id="toast" class="crystal-toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
