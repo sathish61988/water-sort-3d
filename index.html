@@ -131,6 +131,13 @@
       </div>
 
       <div class="hud-controls">
+        <button id="btnPauseGame" class="hud-icon-btn hidden" type="button" title="Pause Game" aria-label="Pause Game">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6.2" y="5" width="4.2" height="14" rx="1.4" />
+            <rect x="13.6" y="5" width="4.2" height="14" rx="1.4" />
+          </svg>
+        </button>
+
         <button id="btnRestart" class="hud-icon-btn" type="button" title="Restart Level" aria-label="Restart Level">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4.8 11.4a7.4 7.4 0 1 1 2.1 5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -517,6 +524,32 @@
               <span class="mode-btn-text"><strong>Retry Level</strong></span>
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="pauseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseHeading">
+      <div class="modal-card win-card">
+        <div class="conservatory-crest">
+          <span class="crest-dot" aria-hidden="true"></span>
+          <span>SANCTUARY PAUSED</span>
+          <span class="crest-dot" aria-hidden="true"></span>
+        </div>
+        <h2 id="pauseHeading" class="win-title">GAME PAUSED</h2>
+        <div class="modal-actions">
+          <button id="btnPauseResume" class="cta-btn cta-play" type="button">
+            <span>▶️ Resume</span>
+          </button>
+          <button id="btnPauseRestart" class="mode-btn mode-btn-levels" type="button">
+            <span>🔄 Restart</span>
+          </button>
+          <button id="btnPauseSound" class="mode-btn mode-btn-levels" type="button">
+            <span id="pauseSoundLabel">🔊 Sound: ON</span>
+          </button>
+          <button id="btnPauseLobby" class="cta-btn cta-telegram" type="button">
+            <span>🏠 Back to Lobby</span>
+          </button>
         </div>
       </div>
     </div>

@@ -149,6 +149,13 @@
     blitzMultBadge: document.getElementById('blitzMultBadge'),
     blitzHudBest: document.getElementById('blitzHudBest'),
     btnRestart: document.getElementById('btnRestart'),
+    btnPauseGame: document.getElementById('btnPauseGame'),
+    pauseModal: document.getElementById('pauseModal'),
+    btnPauseResume: document.getElementById('btnPauseResume'),
+    btnPauseRestart: document.getElementById('btnPauseRestart'),
+    btnPauseSound: document.getElementById('btnPauseSound'),
+    pauseSoundLabel: document.getElementById('pauseSoundLabel'),
+    btnPauseLobby: document.getElementById('btnPauseLobby'),
     btnMusic: document.getElementById('btnMusic'),
     btnSfx: document.getElementById('btnSfx'),
     gameCanvas: document.getElementById('gameCanvas'),
@@ -1291,6 +1298,7 @@
     classicTimeLeft: 45,
     classicTimedOut: false,
     outOfMoves: false,
+    isGamePaused: false,
     extraTubesAdded: 0,
     initialTubes: [],
     initialHiddenMasks: [],
@@ -1531,7 +1539,20 @@
 
     syncStartModalUI();
 
+    dom.btnRestart.disabled = !state.started;
+    if (dom.btnPauseGame) {
+      const showPause =
+        state.started &&
+        dom.startModal.classList.contains('hidden') &&
+        dom.levelSelectModal.classList.contains('hidden');
+      dom.btnPauseGame.classList.toggle('hidden', !showPause);
+    }
+    if (dom.pauseSoundLabel) {
+      dom.pauseSoundLabel.textContent = sound.sfxMuted && sound.musicMuted ? '🔇 Sound: OFF' : '🔊 Sound: ON';
+    }
+
     const blocked =
+      state.isGamePaused ||
       (isBlitz && (state.blitzOver || state.blitzTransitioning)) ||
       (!isBlitz && (state.winTriggered || state.classicTimedOut || state.outOfMoves));
     const canUndo = state.history.length > 0 && !state.pourAnim && !blocked;
@@ -2888,6 +2909,7 @@
   function handleCanvasTap(clientX, clientY) {
     const blocked =
       !state.started ||
+      state.isGamePaused ||
       state.pourAnim ||
       state.adBusy ||
       (state.mode === 'classic' && (state.winTriggered || state.classicTimedOut || state.outOfMoves)) ||
@@ -3495,7 +3517,7 @@
   // MAIN GAME STAGE RENDER & ANIMATION LOOP
   // =========================================================================
   function updateClassicClock(dt) {
-    if (state.mode !== 'classic' || !state.started) return;
+    if (state.mode !== 'classic' || !state.started || state.isGamePaused) return;
     if (state.winTriggered || state.classicTimedOut || state.outOfMoves || state.adBusy) return;
     if (!dom.startModal.classList.contains('hidden')) return;
     if (!dom.levelSelectModal.classList.contains('hidden')) return;
@@ -3519,7 +3541,7 @@
   }
 
   function updateBlitzClock(dt) {
-    if (state.mode !== 'blitz' || !state.started) return;
+    if (state.mode !== 'blitz' || !state.started || state.isGamePaused) return;
     if (state.blitzOver || state.blitzTransitioning || state.adBusy) return;
     if (!dom.startModal.classList.contains('hidden')) return;
     if (!dom.levelSelectModal.classList.contains('hidden')) return;
@@ -4111,6 +4133,72 @@
       showLevelTransitionAd(() => loadLevel(state.level + 1));
     });
 
+    function pauseGame() {
+      if (!state.started || state.isGamePaused || state.adBusy) return;
+      if (state.mode === 'classic' && (state.winTriggered || state.classicTimedOut || state.outOfMoves)) return;
+      if (state.mode === 'blitz' && (state.blitzOver || state.blitzTransitioning)) return;
+      if (!dom.startModal.classList.contains('hidden') || !dom.levelSelectModal.classList.contains('hidden')) return;
+      state.isGamePaused = true;
+      dom.gameCanvas.classList.add('is-board-blurred');
+      dom.pauseModal?.classList.remove('hidden');
+      syncHud();
+    }
+
+    function resumeGame() {
+      if (!state.isGamePaused) return;
+      state.isGamePaused = false;
+      dom.gameCanvas.classList.remove('is-board-blurred');
+      dom.pauseModal?.classList.add('hidden');
+      syncHud();
+    }
+
+    dom.btnPauseGame?.addEventListener('click', () => {
+      sound.unlock();
+      sound.playClick();
+      pauseGame();
+    });
+
+    dom.btnPauseResume?.addEventListener('click', () => {
+      sound.unlock();
+      sound.playClick();
+      resumeGame();
+    });
+
+    dom.btnPauseRestart?.addEventListener('click', () => {
+      sound.unlock();
+      resumeGame();
+      restartCurrentLevel();
+    });
+
+    dom.btnPauseSound?.addEventListener('click', () => {
+      sound.unlock();
+      const nextMute = !(sound.sfxMuted && sound.musicMuted);
+      sound.setMusicMuted(nextMute);
+      sound.setSfxMuted(nextMute);
+      syncAudioButtons();
+      syncHud();
+      if (!nextMute) sound.playClick();
+    });
+
+    dom.btnPauseLobby?.addEventListener('click', () => {
+      sound.playClick();
+      const lobbyUrl = 'https://tapzone-arcade-lobby.vercel.app';
+      if (tg && typeof tg.openLink === 'function') {
+        try {
+          tg.openLink(lobbyUrl);
+          return;
+        } catch (_) {}
+      }
+      window.location.href = lobbyUrl;
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (state.isGamePaused) resumeGame();
+        else pauseGame();
+      }
+    });
+
     dom.btnRestart.addEventListener('click', () => {
       sound.unlock();
       restartCurrentLevel();
@@ -4199,6 +4287,7 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         sound.stopMusic();
+        pauseGame();
       } else if (state.started && !sound.musicMuted) {
         sound.startMusic();
       }

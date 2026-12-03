@@ -1645,3 +1645,8 @@ body {
     transition: none;
   }
 }
+
+.is-board-blurred {
+  filter: blur(10px);
+  transition: filter 0.15s ease;
+}
